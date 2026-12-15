@@ -17,7 +17,7 @@ def get_requirements(file_path:str)->List[str]:
     return requirements
 
 setup(
-    name='reviewShield',
+    name='fake_reviews_detection_with_chrome_extension',
     version='0.0.1',
     author='prashant',
     author_email='dhakadprashant720@gmail.com',
