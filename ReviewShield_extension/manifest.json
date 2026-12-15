@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "ReviewShield - Fake Review Detector",
+  "version": "1.0.0",
+  "description": "Analyze currently loaded product reviews on Amazon and Flipkart with the ReviewShield AI model.",
+  "permissions": ["activeTab", "tabs"],
+  "host_permissions": [
+    "https://fake-reviews-detection-with-chrome.onrender.com/*",
+    "https://www.amazon.in/*",
+    "https://www.amazon.com/*",
+    "https://www.flipkart.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ReviewShield",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.amazon.in/*",
+        "https://www.amazon.com/*",
+        "https://www.flipkart.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

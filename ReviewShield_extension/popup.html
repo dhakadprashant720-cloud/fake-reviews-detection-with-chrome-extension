@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReviewShield</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="mark">R</div>
+    <div><h1>ReviewShield</h1><p>AI-powered review analysis</p></div>
+  </header>
+  <main>
+    <div class="status"><span id="statusDot" class="dot"></span><span id="statusText">Checking current tab…</span></div>
+    <p id="pageHint" class="hint">Open an Amazon or Flipkart product page, then analyze its loaded reviews.</p>
+    <button id="analyzeBtn" class="primary" disabled>Analyze loaded reviews</button>
+    <div id="message" class="message" role="status"></div>
+    <section id="results" class="hidden">
+      <div class="stats">
+        <article><strong id="totalCount">0</strong><span>Total</span></article>
+        <article><strong id="fakeCount" class="fake">0</strong><span>Flagged fake</span></article>
+        <article><strong id="realCount" class="real">0</strong><span>Genuine</span></article>
+      </div>
+      <div class="rate-card">
+        <div class="rate-heading"><span>Flagged review rate</span><strong id="fakeRate">0%</strong></div>
+        <div class="track"><div id="rateBar" class="fill"></div></div>
+        <p id="verdict" class="verdict"></p>
+      </div>
+      <h2>Review-by-review results</h2>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+    <footer>ReviewShield predictions are estimates, not proof that a review is fake.</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
