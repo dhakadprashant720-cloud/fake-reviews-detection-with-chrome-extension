@@ -1,4 +1,4 @@
-# ReviewShield – Fake Review Detection
+# ReviewShield - Fake Review Detection
 
 ReviewShield is an end-to-end Machine Learning project that detects fake and genuine product reviews using NLP and a Chrome Extension.
 
